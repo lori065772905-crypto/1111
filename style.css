@@ -1,0 +1,1073 @@
+/* ==========================================
+   AstroPath - Core Styling & Design System
+   ========================================== */
+
+/* 1. Global Reset & Variables */
+:root {
+  --font-display: 'Outfit', 'Noto Sans TC', sans-serif;
+  --font-body: 'Outfit', 'Noto Sans TC', sans-serif;
+
+  /* Color Palette */
+  --bg-deep: #05050d;
+  --bg-space-gradient: linear-gradient(135deg, #05050d 0%, #0c0b1e 50%, #15112a 100%);
+  --text-main: #f5f5fa;
+  --text-muted: #a09eb5;
+  
+  /* Elements Glow Accents */
+  --fire-glow: 0 0 20px rgba(255, 75, 43, 0.4);
+  --fire-grad: linear-gradient(135deg, #ff416c, #ff4b2b);
+  
+  --earth-grad: linear-gradient(135deg, #11998e, #38ef7d);
+  --earth-glow: 0 0 20px rgba(17, 153, 142, 0.4);
+  
+  --air-grad: linear-gradient(135deg, #00c6ff, #0072ff);
+  --air-glow: 0 0 20px rgba(0, 198, 255, 0.4);
+  
+  --water-grad: linear-gradient(135deg, #7f00ff, #e100ff);
+  --water-glow: 0 0 20px rgba(225, 0, 255, 0.4);
+  
+  --neon-cyan: #00f0ff;
+  --neon-pink: #ff007f;
+  --neon-gold: #ffd700;
+  
+  /* Glassmorphism Settings */
+  --glass-bg: rgba(15, 14, 30, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+  
+  --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.2s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg-deep);
+  background-image: var(--bg-space-gradient);
+  color: var(--text-main);
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+  line-height: 1.6;
+}
+
+/* 2. Interactive Background Canvas */
+#stars-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* 3. Header Styling */
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(5, 5, 13, 0.7);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid var(--glass-border);
+  transition: var(--transition-smooth);
+}
+
+.header-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.25rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  background: linear-gradient(135deg, #fff 0%, #b8b6d0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.logo-icon {
+  font-size: 1.8rem;
+  color: var(--neon-cyan);
+  background: none;
+  -webkit-text-fill-color: var(--neon-cyan);
+  animation: pulse 3s infinite ease-in-out;
+}
+
+.logo-text .sub {
+  font-size: 0.9rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  margin-left: 0.25rem;
+  letter-spacing: 2px;
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+}
+
+.nav-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: var(--transition-fast);
+  position: relative;
+  padding: 0.25rem 0;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--neon-cyan);
+  transition: var(--transition-fast);
+}
+
+.nav-link:hover {
+  color: var(--text-main);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 100%;
+}
+
+.nav-link.active {
+  color: var(--text-main);
+}
+
+/* 4. Glassmorphism Card Utility */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  box-shadow: var(--glass-shadow);
+  transition: var(--transition-smooth);
+}
+
+.glass-panel:hover {
+  border-color: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 12px 40px 0 rgba(0, 0, 0, 0.6), 0 0 20px rgba(255, 255, 255, 0.02);
+}
+
+/* Buttons System */
+.btn {
+  font-family: var(--font-body);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 50px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  border: none;
+  outline: none;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #00f0ff 0%, #0072ff 100%);
+  color: #05050d;
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.5);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-main);
+  border: 1px solid var(--glass-border);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.btn-sm {
+  padding: 0.5rem 1.25rem;
+  font-size: 0.85rem;
+}
+
+/* 5. Main Hero/Wheel Section */
+.section {
+  padding: 5rem 2rem;
+  display: flex;
+  justify-content: center;
+}
+
+.section-container {
+  max-width: 1200px;
+  width: 100%;
+}
+
+.hero-layout {
+  display: grid;
+  grid-template-columns: 1.1fr 1.2fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+/* Zodiac Wheel Animation and Layout */
+.wheel-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.wheel-outer-wrapper {
+  position: relative;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  padding: 15px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 2px dashed rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+  margin-bottom: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.wheel-pointer {
+  position: absolute;
+  top: -10px;
+  width: 0;
+  height: 0;
+  border-left: 15px solid transparent;
+  border-right: 15px solid transparent;
+  border-top: 25px solid var(--neon-cyan);
+  z-index: 10;
+  filter: drop-shadow(0 0 8px var(--neon-cyan));
+}
+
+.wheel-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.8);
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: rotate(0deg);
+  cursor: grab;
+}
+
+.wheel-container:active {
+  cursor: grabbing;
+}
+
+.wheel-item {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 80px;
+  height: 180px;
+  /* Shift top and left to offset origin and item width */
+  margin-left: -40px;
+  margin-top: -180px;
+  transform-origin: bottom center;
+  transform: rotate(calc(360deg / 12 * var(--i)));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 15px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.wheel-item .zodiac-symbol {
+  font-size: 1.8rem;
+  background: linear-gradient(180deg, #fff 0%, #b8b6d0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  transition: var(--transition-fast);
+  filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.5));
+}
+
+.wheel-item .zodiac-name {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+  font-weight: 500;
+  transition: var(--transition-fast);
+}
+
+/* Active or hovered wheel items */
+.wheel-item:hover .zodiac-symbol,
+.wheel-item.selected .zodiac-symbol {
+  transform: scale(1.25);
+  background: var(--air-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 8px rgba(0, 198, 255, 0.8));
+}
+
+.wheel-item:hover .zodiac-name,
+.wheel-item.selected .zodiac-name {
+  color: var(--text-main);
+  font-weight: 700;
+}
+
+.wheel-instruction {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0.8;
+}
+
+/* 6. Detailed Fortune Card */
+.fortune-column {
+  perspective: 1000px;
+}
+
+.fortune-card {
+  padding: 2.5rem;
+}
+
+.fortune-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 1.5rem;
+}
+
+.sign-meta-info {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.sign-icon-large {
+  font-size: 3.2rem;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--fire-grad);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(var(--fire-glow));
+}
+
+.sign-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.sign-date-range {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.sign-tags {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.5rem;
+}
+
+.tag {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.75rem;
+  border-radius: 50px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tag-element {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.tag-planet {
+  background: rgba(0, 240, 255, 0.05);
+  color: var(--neon-cyan);
+  border-color: rgba(0, 240, 255, 0.2);
+}
+
+/* Tabs */
+.fortune-tabs {
+  display: flex;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.25rem;
+  border-radius: 100px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  margin-bottom: 2rem;
+}
+
+.tab-btn {
+  font-family: var(--font-body);
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  padding: 0.6rem 1rem;
+  border-radius: 100px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition-fast);
+}
+
+.tab-btn:hover {
+  color: var(--text-main);
+}
+
+.tab-btn.active {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-main);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Scores & Progress Bars */
+.fortune-scores {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin-bottom: 2.2rem;
+}
+
+.score-item {
+  display: grid;
+  grid-template-columns: 80px 1fr 40px;
+  align-items: center;
+  gap: 1rem;
+}
+
+.score-label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.progress-bar-wrapper {
+  background: rgba(255, 255, 255, 0.05);
+  height: 8px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 10px;
+  width: 0%; /* Dynamic */
+  transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+  background: var(--fire-grad);
+}
+
+.score-val {
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Fortune Text Description */
+.fortune-desc {
+  margin-bottom: 2.2rem;
+  background: rgba(255, 255, 255, 0.02);
+  padding: 1.5rem;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.desc-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--neon-cyan);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.desc-title::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 16px;
+  background: var(--neon-cyan);
+  border-radius: 2px;
+}
+
+.desc-content {
+  font-size: 0.95rem;
+  color: #d1cfe2;
+  text-align: justify;
+  line-height: 1.7;
+}
+
+/* Lucky items grid */
+.fortune-lucky-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.lucky-card {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 16px;
+  padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.lucky-icon {
+  font-size: 1.5rem;
+  color: var(--text-muted);
+}
+
+.lucky-icon.color { color: #ff3366; }
+.lucky-icon.number { color: #ff9f43; }
+.lucky-icon.time { color: #00d2d3; }
+.lucky-icon.compat { color: #ff7675; }
+
+.lucky-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.lucky-label {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.lucky-value {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.color-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* 7. Calculator Section */
+.calculator-section {
+  background: rgba(5, 5, 13, 0.4);
+  border-top: 1px solid var(--glass-border);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+.section-header {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 3.5rem auto;
+}
+
+.section-title {
+  font-size: 2.2rem;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.75rem;
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+}
+
+.calculator-card {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 3rem;
+}
+
+.calc-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.input-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.input-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.field-icon {
+  position: absolute;
+  left: 1.25rem;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.date-field {
+  width: 100%;
+  padding: 1rem 1.25rem 1rem 3.25rem;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 50px;
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  outline: none;
+  transition: var(--transition-fast);
+}
+
+.date-field:focus {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+}
+
+/* Calendar styling for chrome */
+::-webkit-calendar-picker-indicator {
+  filter: invert(1);
+  cursor: pointer;
+  margin-right: 0.5rem;
+}
+
+.calc-result-panel {
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  text-align: center;
+  animation: slideDown 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.calc-result-panel.hidden {
+  display: none !important;
+}
+
+.result-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-bottom: 0.5rem;
+}
+
+.result-title {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: var(--neon-gold);
+  margin-bottom: 0.25rem;
+}
+
+.result-desc {
+  font-size: 0.95rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+}
+
+/* 8. Twelve Zodiac Grid */
+.zodiac-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.grid-card {
+  padding: 2rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+}
+
+.grid-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%);
+  opacity: 0.5;
+  transition: var(--transition-smooth);
+}
+
+.grid-card:hover {
+  transform: translateY(-8px);
+}
+
+.grid-card.active {
+  border-color: var(--neon-cyan);
+  box-shadow: 0 0 25px rgba(0, 240, 255, 0.25);
+}
+
+.grid-symbol {
+  font-size: 3rem;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+  display: inline-block;
+  transition: transform 0.5s ease;
+}
+
+.grid-card:hover .grid-symbol {
+  transform: scale(1.15) translateZ(20px);
+}
+
+.grid-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.grid-date {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* Dynamic color definitions for zodiac grids based on attribute elements */
+.grid-card[data-element="fire"]:hover { border-color: rgba(255, 75, 43, 0.5); box-shadow: 0 0 20px rgba(255, 75, 43, 0.2); }
+.grid-card[data-element="earth"]:hover { border-color: rgba(17, 153, 142, 0.5); box-shadow: 0 0 20px rgba(17, 153, 142, 0.2); }
+.grid-card[data-element="air"]:hover { border-color: rgba(0, 198, 255, 0.5); box-shadow: 0 0 20px rgba(0, 198, 255, 0.2); }
+.grid-card[data-element="water"]:hover { border-color: rgba(225, 0, 255, 0.5); box-shadow: 0 0 20px rgba(225, 0, 255, 0.2); }
+
+/* 9. Mystic Tarot Section */
+.tarot-section {
+  border-top: 1px solid var(--glass-border);
+}
+
+.tarot-board {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin: 3rem auto;
+  max-width: 900px;
+}
+
+.tarot-card-wrapper {
+  perspective: 1000px;
+  width: 220px;
+  height: 380px;
+}
+
+.tarot-card {
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.tarot-card.flipped {
+  transform: rotateY(180deg);
+}
+
+.tarot-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.tarot-card-front,
+.tarot-card-back {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+}
+
+/* Back Face (Face Down / The Mystical Design) */
+.tarot-card-front {
+  background: radial-gradient(circle at center, #0f0a28 0%, #05040e 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.tarot-card-pattern {
+  width: 80%;
+  height: 90%;
+  border: 1px solid rgba(255, 215, 0, 0.2);
+  border-radius: 12px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: 
+    radial-gradient(circle, rgba(255, 215, 0, 0.05) 1px, transparent 1px),
+    radial-gradient(circle, rgba(255, 215, 0, 0.05) 2px, transparent 2px);
+  background-size: 15px 15px;
+}
+
+.tarot-card-pattern::before {
+  content: '✦';
+  font-size: 2.5rem;
+  color: var(--neon-gold);
+  filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.8));
+  animation: pulse 4s infinite ease-in-out;
+}
+
+.tarot-card-pattern::after {
+  content: '';
+  position: absolute;
+  width: calc(100% - 10px);
+  height: calc(100% - 10px);
+  border: 1px dashed rgba(255, 215, 0, 0.15);
+  border-radius: 8px;
+}
+
+/* Front Face (Face Up / Revealed Card) */
+.tarot-card-back {
+  background: var(--glass-bg);
+  backdrop-filter: blur(10px);
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  justify-content: space-between;
+  border-color: rgba(255, 215, 0, 0.35);
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.15);
+}
+
+.tarot-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  height: 100%;
+  justify-content: space-between;
+}
+
+.tarot-name {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--neon-gold);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.5px;
+}
+
+.tarot-img-mock {
+  width: 100px;
+  height: 140px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.8rem;
+  margin: 0.75rem 0;
+  box-shadow: inset 0 0 15px rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.tarot-meaning {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.tarot-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+  animation: fadeIn 0.8s ease forwards;
+}
+
+.tarot-actions.hidden {
+  display: none !important;
+}
+
+/* 10. Footer Section */
+.app-footer {
+  border-top: 1px solid var(--glass-border);
+  background: rgba(5, 5, 13, 0.8);
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.footer-notes {
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+
+/* 11. Keyframe Animations */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.7; }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 12. Responsive Design (Mobile Support) */
+@media (max-width: 992px) {
+  .hero-layout {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+
+  .wheel-column {
+    order: 2;
+  }
+
+  .fortune-column {
+    order: 1;
+  }
+
+  .tarot-board {
+    flex-wrap: wrap;
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 576px) {
+  .section {
+    padding: 3.5rem 1rem;
+  }
+
+  .header-container {
+    padding: 1rem;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .nav-links {
+    gap: 1.25rem;
+  }
+
+  .wheel-outer-wrapper {
+    width: 330px;
+    height: 330px;
+    padding: 10px;
+  }
+
+  .wheel-item {
+    width: 60px;
+    height: 140px;
+    margin-left: -30px;
+    margin-top: -140px;
+  }
+
+  .wheel-item .zodiac-symbol {
+    font-size: 1.4rem;
+  }
+
+  .wheel-item .zodiac-name {
+    font-size: 0.7rem;
+  }
+
+  .fortune-card {
+    padding: 1.5rem;
+  }
+
+  .fortune-card-header {
+    flex-direction: column;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+
+  .sign-tags {
+    align-items: flex-start;
+  }
+
+  .score-item {
+    grid-template-columns: 70px 1fr 35px;
+    gap: 0.5rem;
+  }
+
+  .fortune-lucky-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .calculator-card {
+    padding: 1.75rem;
+  }
+
+  .section-title {
+    font-size: 1.75rem;
+  }
+
+  .tarot-card-wrapper {
+    width: 180px;
+    height: 310px;
+  }
+
+  .tarot-img-mock {
+    width: 80px;
+    height: 110px;
+    font-size: 2.2rem;
+  }
+}

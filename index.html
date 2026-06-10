@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>星軌運勢 AstroPath | 專屬您的個人星座與每日運勢占卜</title>
+  <meta name="description" content="最美觀、精準的星座運勢與每日塔羅占卜平台。探索你的今日、明日、本週及本月星座運勢，透過生日尋找命定星座，並抽取每日塔羅指引。">
+  
+  <!-- Google Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Canvas for interactive background stars -->
+  <canvas id="stars-canvas"></canvas>
+
+  <!-- Global Header -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="logo">
+        <span class="material-icons-round logo-icon">star_border</span>
+        <span class="logo-text">AstroPath <span class="sub">星軌運勢</span></span>
+      </div>
+      <nav class="nav-links">
+        <a href="#horoscope-wheel-section" class="nav-link active">星座運勢</a>
+        <a href="#calculator-section" class="nav-link">星座查詢</a>
+        <a href="#tarot-section" class="nav-link">每日占卜</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Hero / Main Fortune Display Section -->
+    <section id="horoscope-wheel-section" class="section hero-section">
+      <div class="section-container">
+        
+        <div class="hero-layout">
+          <!-- Left Column: Zodiac Wheel -->
+          <div class="wheel-column">
+            <div class="wheel-outer-wrapper">
+              <div class="wheel-pointer"></div>
+              <div class="wheel-container" id="zodiac-wheel">
+                <!-- 12 slots dynamically populated or hardcoded -->
+                <div class="wheel-item" data-sign="aries" style="--i:0;">
+                  <span class="zodiac-symbol">♈</span>
+                  <span class="zodiac-name">牡羊</span>
+                </div>
+                <div class="wheel-item" data-sign="taurus" style="--i:1;">
+                  <span class="zodiac-symbol">♉</span>
+                  <span class="zodiac-name">金牛</span>
+                </div>
+                <div class="wheel-item" data-sign="gemini" style="--i:2;">
+                  <span class="zodiac-symbol">♊</span>
+                  <span class="zodiac-name">雙子</span>
+                </div>
+                <div class="wheel-item" data-sign="cancer" style="--i:3;">
+                  <span class="zodiac-symbol">♋</span>
+                  <span class="zodiac-name">巨蟹</span>
+                </div>
+                <div class="wheel-item" data-sign="leo" style="--i:4;">
+                  <span class="zodiac-symbol">♌</span>
+                  <span class="zodiac-name">獅子</span>
+                </div>
+                <div class="wheel-item" data-sign="virgo" style="--i:5;">
+                  <span class="zodiac-symbol">♍</span>
+                  <span class="zodiac-name">處女</span>
+                </div>
+                <div class="wheel-item" data-sign="libra" style="--i:6;">
+                  <span class="zodiac-symbol">♎</span>
+                  <span class="zodiac-name">天秤</span>
+                </div>
+                <div class="wheel-item" data-sign="scorpio" style="--i:7;">
+                  <span class="zodiac-symbol">♏</span>
+                  <span class="zodiac-name">天蠍</span>
+                </div>
+                <div class="wheel-item" data-sign="sagittarius" style="--i:8;">
+                  <span class="zodiac-symbol">♐</span>
+                  <span class="zodiac-name">射手</span>
+                </div>
+                <div class="wheel-item" data-sign="capricorn" style="--i:9;">
+                  <span class="zodiac-symbol">♑</span>
+                  <span class="zodiac-name">摩羯</span>
+                </div>
+                <div class="wheel-item" data-sign="aquarius" style="--i:10;">
+                  <span class="zodiac-symbol">♒</span>
+                  <span class="zodiac-name">水瓶</span>
+                </div>
+                <div class="wheel-item" data-sign="pisces" style="--i:11;">
+                  <span class="zodiac-symbol">♓</span>
+                  <span class="zodiac-name">雙魚</span>
+                </div>
+              </div>
+            </div>
+            <div class="wheel-instruction">
+              <span class="material-icons-round">explore</span> 點擊輪盤或直接旋轉來探索星座
+            </div>
+          </div>
+
+          <!-- Right Column: Detailed Fortune Card (Glassmorphism) -->
+          <div class="fortune-column">
+            <article class="fortune-card glass-panel" id="fortune-display-card">
+              <header class="fortune-card-header">
+                <div class="sign-meta-info">
+                  <div class="sign-icon-large" id="sign-large-symbol">♈</div>
+                  <div>
+                    <h1 class="sign-title" id="sign-display-name">牡羊座 Aries</h1>
+                    <p class="sign-date-range" id="sign-display-date">3/21 - 4/19</p>
+                  </div>
+                </div>
+                <div class="sign-tags">
+                  <span class="tag tag-element" id="sign-display-element">火象星座</span>
+                  <span class="tag tag-planet" id="sign-display-planet">守護星：火星</span>
+                </div>
+              </header>
+
+              <!-- Fortune Period Tabs -->
+              <nav class="fortune-tabs" role="tablist">
+                <button class="tab-btn active" id="tab-today" role="tab" aria-selected="true" data-period="today">今日運勢</button>
+                <button class="tab-btn" id="tab-tomorrow" role="tab" aria-selected="false" data-period="tomorrow">明日運勢</button>
+                <button class="tab-btn" id="tab-weekly" role="tab" aria-selected="false" data-period="weekly">本週運勢</button>
+                <button class="tab-btn" id="tab-monthly" role="tab" aria-selected="false" data-period="monthly">本月運勢</button>
+              </nav>
+
+              <div class="fortune-card-body">
+                <!-- Fortune Scores (Glow Progress Bars) -->
+                <section class="fortune-scores">
+                  <div class="score-item">
+                    <span class="score-label">整體運勢</span>
+                    <div class="progress-bar-wrapper">
+                      <div class="progress-bar-fill" id="score-overall" style="width: 85%;"></div>
+                    </div>
+                    <span class="score-val" id="score-val-overall">85%</span>
+                  </div>
+                  <div class="score-item">
+                    <span class="score-label">愛情指數</span>
+                    <div class="progress-bar-wrapper">
+                      <div class="progress-bar-fill" id="score-love" style="width: 70%;"></div>
+                    </div>
+                    <span class="score-val" id="score-val-love">70%</span>
+                  </div>
+                  <div class="score-item">
+                    <span class="score-label">工作學業</span>
+                    <div class="progress-bar-wrapper">
+                      <div class="progress-bar-fill" id="score-career" style="width: 90%;"></div>
+                    </div>
+                    <span class="score-val" id="score-val-career">90%</span>
+                  </div>
+                  <div class="score-item">
+                    <span class="score-label">財運指數</span>
+                    <div class="progress-bar-wrapper">
+                      <div class="progress-bar-fill" id="score-wealth" style="style: 75%;"></div>
+                    </div>
+                    <span class="score-val" id="score-val-wealth">75%</span>
+                  </div>
+                  <div class="score-item">
+                    <span class="score-label">健康指數</span>
+                    <div class="progress-bar-wrapper">
+                      <div class="progress-bar-fill" id="score-health" style="width: 80%;"></div>
+                    </div>
+                    <span class="score-val" id="score-val-health">80%</span>
+                  </div>
+                </section>
+
+                <!-- Fortune Summary Description -->
+                <section class="fortune-desc">
+                  <h2 class="desc-title">運勢簡評</h2>
+                  <p class="desc-content" id="fortune-description-text">
+                    今天你在各方面都充滿了活力，特別是在事業上，直覺非常敏銳，能做出果斷的決定。愛情方面也有些許小火花，多和伴侶進行深度的溝通會有意想不到的甜蜜感。理財上建議保守。
+                  </p>
+                </section>
+
+                <!-- Lucky Properties Grid -->
+                <section class="fortune-lucky-grid">
+                  <div class="lucky-card">
+                    <span class="material-icons-round lucky-icon color">palette</span>
+                    <div class="lucky-info">
+                      <span class="lucky-label">幸運顏色</span>
+                      <span class="lucky-value" id="lucky-color"><span class="color-dot" style="background-color: #ff3366;"></span>珊瑚紅</span>
+                    </div>
+                  </div>
+                  <div class="lucky-card">
+                    <span class="material-icons-round lucky-icon number">filter_hdr</span>
+                    <div class="lucky-info">
+                      <span class="lucky-label">幸運數字</span>
+                      <span class="lucky-value" id="lucky-number">7</span>
+                    </div>
+                  </div>
+                  <div class="lucky-card">
+                    <span class="material-icons-round lucky-icon time">schedule</span>
+                    <div class="lucky-info">
+                      <span class="lucky-label">幸運時間</span>
+                      <span class="lucky-value" id="lucky-time">14:00 - 16:00</span>
+                    </div>
+                  </div>
+                  <div class="lucky-card">
+                    <span class="material-icons-round lucky-icon compat">favorite</span>
+                    <div class="lucky-info">
+                      <span class="lucky-label">速配星座</span>
+                      <span class="lucky-value" id="lucky-compat">射手座</span>
+                    </div>
+                  </div>
+                </section>
+              </div>
+            </article>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Calculator Section -->
+    <section id="calculator-section" class="section calculator-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">尋找您的命定星座</h2>
+          <p class="section-subtitle">輸入您的出生日期，探索專屬您的宇宙軌跡</p>
+        </div>
+
+        <div class="calculator-card glass-panel">
+          <form class="calc-form" id="zodiac-calc-form" onsubmit="event.preventDefault();">
+            <div class="input-group">
+              <label for="birth-date" class="input-label">選擇您的出生日期</label>
+              <div class="input-wrapper">
+                <span class="material-icons-round field-icon">calendar_today</span>
+                <input type="date" id="birth-date" class="date-field" required value="2000-01-01">
+              </div>
+            </div>
+            <button type="submit" id="btn-calculate" class="btn btn-primary">
+              <span class="material-icons-round">explore</span> 開始探索
+            </button>
+          </form>
+          <div id="calc-result" class="calc-result-panel hidden">
+            <p class="result-label">您的專屬星座是</p>
+            <h3 class="result-title" id="calc-result-title">魔羯座 (Capricorn)</h3>
+            <p class="result-desc" id="calc-result-desc">12/22 - 1/19 | 土象星座 | 守護星：土星</p>
+            <button id="btn-go-to-fortune" class="btn btn-secondary btn-sm">查看此星座運勢</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zodiac Grid Section for Quick Browse -->
+    <section class="section grid-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">十二星座總覽</h2>
+          <p class="section-subtitle">一鍵點擊，快速解鎖其他星座的運勢密碼</p>
+        </div>
+        <div class="zodiac-grid" id="zodiac-grid">
+          <!-- Dynamically populated in app.js for better control and 3D tilting effects -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Daily Tarot Section -->
+    <section id="tarot-section" class="section tarot-section">
+      <div class="section-container">
+        <div class="section-header">
+          <h2 class="section-title">命運之鏡：每日占卜</h2>
+          <p class="section-subtitle">深呼吸，閉上眼睛，在三張神秘的塔羅牌中挑選一張，獲得今天的宇宙啟示</p>
+        </div>
+
+        <div class="tarot-board">
+          <div class="tarot-card-wrapper" data-card-index="0">
+            <div class="tarot-card">
+              <div class="tarot-card-inner">
+                <div class="tarot-card-front">
+                  <div class="tarot-card-pattern"></div>
+                </div>
+                <div class="tarot-card-back">
+                  <div class="tarot-content">
+                    <h3 class="tarot-name">愚者 The Fool</h3>
+                    <div class="tarot-img-mock" style="background-image: linear-gradient(135deg, #a1c4fd, #c2e9fb);">🔮</div>
+                    <p class="tarot-meaning">象徵新的開始、無限可能與冒險精神。今天適合勇敢跨出舒適圈。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tarot-card-wrapper" data-card-index="1">
+            <div class="tarot-card">
+              <div class="tarot-card-inner">
+                <div class="tarot-card-front">
+                  <div class="tarot-card-pattern"></div>
+                </div>
+                <div class="tarot-card-back">
+                  <div class="tarot-content">
+                    <h3 class="tarot-name">魔術師 The Magician</h3>
+                    <div class="tarot-img-mock" style="background-image: linear-gradient(135deg, #fecfef, #ff9a9e);">✨</div>
+                    <p class="tarot-meaning">象徵創造力、意志力與專注。你具備完成目標的一切工具，請自信展現才華。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tarot-card-wrapper" data-card-index="2">
+            <div class="tarot-card">
+              <div class="tarot-card-inner">
+                <div class="tarot-card-front">
+                  <div class="tarot-card-pattern"></div>
+                </div>
+                <div class="tarot-card-back">
+                  <div class="tarot-content">
+                    <h3 class="tarot-name">女祭司 The High Priestess</h3>
+                    <div class="tarot-img-mock" style="background-image: linear-gradient(135deg, #cfd9df, #e2ebf0);">🌙</div>
+                    <p class="tarot-meaning">象徵直覺、潛意識與內在智慧。今天宜靜思，聆聽你內心深處的聲音。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tarot-actions hidden" id="tarot-reset-area">
+          <button id="btn-reset-tarot" class="btn btn-secondary">
+            <span class="material-icons-round">sync</span> 重新占卜
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-container">
+      <p>&copy; 2026 AstroPath 星軌運勢. All rights reserved. 宇宙與你同在。</p>
+      <p class="footer-notes">運勢指引僅供娛樂與靜思參考，請保持樂觀的心情迎接每一天。</p>
+    </div>
+  </footer>
+
+  <!-- Core Javascript Logic -->
+  <script src="app.js"></script>
+</body>
+</html>
